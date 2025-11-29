@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkyWings Airlines — Полный сайт</title>
+  <meta name="description" content="SkyWings — современная авиакомпания. Бронирование, рейсы, флот, контакты." />
+  <style>
+    :root{
+      --blue:#0066cc; --dark:#00304d; --muted:#7a8ca3; --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 30px rgba(2,6,23,0.12);
+      --radius:14px;
+      --maxw:1200px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;background: linear-gradient(180deg,#f4f8ff, #ffffff);color:#042033}
+    header.site{background:linear-gradient(90deg,var(--blue),#0052a3);color:#fff;padding:18px 24px;position:sticky;top:0;z-index:40;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+    .wrap{max-width:var(--maxw);margin:0 auto;padding:18px}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:46px;height:46px;background:rgba(255,255,255,0.12);border-radius:10px;display:grid;place-items:center;font-weight:700}
+    nav.main{display:flex;gap:18px;margin-left:auto}
+    nav.main a{color:rgba(255,255,255,0.95);text-decoration:none;font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:56px 0}
+    .hero .left h1{font-size:40px;margin:0 0 12px}
+    .hero p{color:var(--muted);font-size:16px;margin:0 0 20px}
+
+    /* Booking card */
+    .card{background:linear-gradient(180deg,rgba(255,255,255,0.9),#fff);border-radius:18px;padding:18px;box-shadow:var(--card-shadow)}
+    label{display:block;font-size:13px;color:var(--muted);margin-top:10px}
+    .row{display:flex;gap:12px}
+    .row .col{flex:1}
+    input[type=text], input[type=date], select{width:100%;padding:10px;border-radius:8px;border:1px solid #d6e2f1;font-size:15px}
+    button.primary{background:var(--dark);color:#fff;border:0;padding:12px;border-radius:10px;font-weight:700;cursor:pointer}
+
+    /* Sections */
+    section{padding:48px 0}
+    .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .feature{background:linear-gradient(180deg,#fff,#fbfdff);padding:20px;border-radius:12px}
+
+    /* Fleet */
+    .fleet-list{display:flex;gap:14px;overflow:auto;padding-bottom:8px}
+    .plane{min-width:220px;background:#fff;border-radius:12px;padding:14px;box-shadow:0 6px 18px rgba(0,0,0,0.06)}
+
+    /* Routes */
+    table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:var(--card-shadow)}
+    th,td{padding:14px;text-align:left;border-bottom:1px solid #eff6ff}
+    th{background:#f6fbff;color:#08324a}
+
+    /* Footer */
+    footer{background:linear-gradient(90deg,#031a2b, #012433);color:#cfe9ff;padding:28px}
+
+    /* Responsive */
+    @media(max-width:980px){
+      .hero{grid-template-columns:1fr}
+      nav.main{display:none}
+      .grid-3{grid-template-columns:1fr}
+    }
+
+    /* small helpers */
+    .muted{color:var(--muted)}
+    .center{text-align:center}
+    .pill{display:inline-block;padding:6px 10px;border-radius:999px;background:#eaf3ff;font-weight:700}
+
+    /* booking results */
+    .results{margin-top:18px}
+    .flight{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px;border-radius:10px}
+    .flight+.flight{margin-top:10px}
+    .price{font-weight:800}
+
+    /* contact form */
+    .contact-form input, .contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #d5e4f7}
+    .map-placeholder{height:220px;background:linear-gradient(90deg,#e6f2ff,#f8fbff);display:grid;place-items:center;border-radius:12px;color:var(--muted)}
+
+  </style>
+</head>
+<body>
+  <header class="site">
+    <div class="wrap" style="display:flex;align-items:center">
+      <div class="brand">
+        <div class="logo">SW</div>
+        <div>
+          <div style="font-weight:800">SkyWings</div>
+          <div style="font-size:12px;color:var(--glass);opacity:0.9">Ваши крылья в небе</div>
+        </div>
+      </div>
+
+      <nav class="main">
+        <a href="#home">Главная</a>
+        <a href="#flights">Рейсы</a>
+        <a href="#fleet">Флот</a>
+        <a href="#about">О нас</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="hero">
+      <div class="left">
+        <h1>Летайте с комфортом. Доступно. Безопасно.</h1>
+        <p>SkyWings — международная авиакомпания с современным флотом, выгодными тарифами и заботой о пассажирах.</p>
+
+        <div style="display:flex;gap:12px;align-items:center">
+          <div class="card" style="max-width:540px">
+            <div style="display:flex;gap:12px;align-items:center">
+              <div style="flex:1">
+                <label>Откуда</label>
+                <input type="text" id="from" placeholder="Город отправления (например, Ташкент)">
+              </div>
+              <div style="width:110px">
+                <label>Куда</label>
+                <input type="text" id="to" placeholder="Город назначения">
+              </div>
+            </div>
+
+            <div class="row" style="margin-top:8px">
+              <div class="col">
+                <label>Дата вылета</label>
+                <input type="date" id="date">
+              </div>
+              <div style="width:120px">
+                <label>Пассажиры</label>
+                <select id="pax"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;margin-top:12px">
+              <button class="primary" onclick="searchFlights()">Найти рейсы</button>
+              <button style="background:transparent;border:1px solid var(--blue);padding:10px;border-radius:10px;cursor:pointer" onclick="swap()">Поменять</button>
+            </div>
+            <div id="searchResult" class="results"></div>
+          </div>
+
+          <div style="margin-left:10px;display:flex;flex-direction:column;gap:8px">
+            <div class="card" style="padding:14px;min-width:240px">
+              <div style="font-size:13px;color:var(--muted)">Специальное предложение</div>
+              <div style="font-weight:800;font-size:18px;margin-top:6px">Сезонные скидки до 30% на международные направления</div>
+              <div style="margin-top:10px;font-size:13px;color:var(--muted)">Акция действует до конца месяца</div>
+            </div>
+
+            <div class="card" style="padding:12px;min-width:240px;display:flex;gap:10px;align-items:center">
+              <div style="font-weight:700">+ Бесплатная регистрация багажа</div>
+              <div style="margin-left:auto" class="pill">Подробнее</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center">
+        <img src="https://images.unsplash.com/photo-1503736334956-4c8f8e92946d?auto=format&fit=crop&w=800&q=60" alt="plane" style="width:100%;height:220px;object-fit:cover;border-radius:10px;margin-bottom:12px">
+        <div style="font-weight:800">SkyWings — комфорт в каждом полёте</div>
+      </div>
+    </section>
+
+    <section id="flights">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px">
+        <h2>Популярные направления</h2>
+        <div class="muted">Найди выгодные рейсы и забронируй онлайн</div>
+      </div>
+
+      <div class="grid-3">
+        <div class="feature">
+          <h3>Ташкент — Москва</h3>
+          <p class="muted">Ежедневные рейсы, утренние и вечерние вылеты. Время в пути — ~5 часов.</p>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">От $220</div>
+            <button onclick="quickBook('Ташкент','Москва')" style="background:var(--blue);color:#fff;border:0;padding:8px;border-radius:8px;cursor:pointer">Забронировать</button>
+          </div>
+        </div>
+        <div class="feature">
+          <h3>Ташкент — Стамбул</h3>
+          <p class="muted">Комфортные стыковки и гибкие тарифы.</p>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">От $180</div>
+            <button onclick="quickBook('Ташкент','Стамбул')" style="background:var(--blue);color:#fff;border:0;padding:8px;border-radius:8px;cursor:pointer">Забронировать</button>
+          </div>
+        </div>
+        <div class="feature">
+          <h3>Ташкент — Дубай</h3>
+          <p class="muted">Летай в Дубай на выходные — быстрые вылеты.</p>
+          <div style="margin-top:8px;display:flex;justify-content:space-between;align-items:center">
+            <div style="font-weight:800">От $260</div>
+            <button onclick="quickBook('Ташкент','Дубай')" style="background:var(--blue);color:#fff;border:0;padding:8px;border-radius:8px;cursor:pointer">Забронировать</button>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top:24px">
+        <h3>Результаты поиска</h3>
+        <div id="flightsTable" class="card" style="padding:0">
+          <table>
+            <thead>
+              <tr><th>Рейс</th><th>Маршрут</th><th>Вылет</th><th>Прилет</th><th>Цена</th></tr>
+            </thead>
+            <tbody id="flightsBody">
+              <!-- filled by JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="fleet">
+      <h2>Наш флот</h2>
+      <div class="fleet-list card" style="margin-top:12px">
+        <div class="plane">
+          <div style="font-weight:800">Airbus A320neo</div>
+          <div class="muted" style="font-size:13px">Капацитет: 180 пассажиров</div>
+        </div>
+        <div class="plane">
+          <div style="font-weight:800">Boeing 737 MAX</div>
+          <div class="muted" style="font-size:13px">Капацитет: 172 пассажира</div>
+        </div>
+        <div class="plane">
+          <div style="font-weight:800">Boeing 787 Dreamliner</div>
+          <div class="muted" style="font-size:13px">Международные дальние рейсы</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div style="display:flex;gap:18px;align-items:center">
+        <div style="flex:1">
+          <h2>О компании</h2>
+          <p class="muted">Основана в 2020 году. SkyWings ставит на первое место безопасность, пунктуальность и экологичность. Мы инвестируем в современные воздушные суда и программы обслуживания клиентов.</p>
+          <ul class="muted">
+            <li>Премиум-обслуживание на борту</li>
+            <li>Программа лояльности SkyMiles</li>
+            <li>Быстрая онлайн-регистрация</li>
+          </ul>
+        </div>
+        <div style="width:360px">
+          <div class="card center">
+            <div style="font-weight:800">SkyMiles</div>
+            <div class="muted" style="font-size:13px;margin-top:8px">Накопительные мили, обмен на билеты и повышение класса обслуживания.</div>
+            <div style="margin-top:12px"><button class="primary" onclick="alert('Регистрация в SkyMiles — демо')">Присоединиться</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Контакты</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:12px">
+        <div>
+          <div class="card contact-form">
+            <label>Имя</label>
+            <input id="c_name" type="text" placeholder="Ваше имя">
+            <label>Почта</label>
+            <input id="c_email" type="text" placeholder="email@example.com">
+            <label>Сообщение</label>
+            <textarea id="c_message" rows="5" placeholder="Ваш вопрос"></textarea>
+            <div style="margin-top:10px"><button class="primary" onclick="sendContact()">Отправить</button></div>
+            <div id="contactResult" style="margin-top:10px"></div>
+          </div>
+        </div>
+        <div>
+          <div class="card">
+            <div style="font-weight:800">Офис в Ташкенте</div>
+            <div class="muted" style="margin-top:8px">Ул. Примерная, 10 — рядом с аэропортом</div>
+            <div style="margin-top:12px" class="map-placeholder">Здесь может быть карта (заглушка)</div>
+            <div style="margin-top:12px">
+              <div class="muted">Телефон: +998 71 200 0000</div>
+              <div class="muted">Email: support@skywings.example</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex;justify-content:space-between;align-items:center">
+      <div>
+        <div style="font-weight:800">SkyWings Airlines</div>
+        <div class="muted" style="font-size:13px;margin-top:6px">© 2025 SkyWings — Все права защищены</div>
+      </div>
+      <div class="muted">Подписаться на новости: <input id="newsletter" placeholder="Email" style="padding:8px;border-radius:8px;border:0;margin-left:8px"> <button onclick="subscribe()" style="margin-left:8px;padding:8px;border-radius:8px;border:0;background:#fff;color:var(--dark);font-weight:700">OK</button></div>
+    </div>
+  </footer>
+
+  <script>
+    // Простая имитация поиска: генерируем пары рейсов
+    const sampleFlights = [
+      {code:'SW101', from:'Ташкент', to:'Москва', dep:'2025-12-02 09:00', arr:'2025-12-02 14:00', price:220},
+      {code:'SW202', from:'Ташкент', to:'Стамбул', dep:'2025-12-02 13:30', arr:'2025-12-02 17:00', price:180},
+      {code:'SW303', from:'Ташкент', to:'Дубай', dep:'2025-12-03 06:00', arr:'2025-12-03 10:00', price:260},
+      {code:'SW404', from:'Москва', to:'Ташкент', dep:'2025-12-04 11:00', arr:'2025-12-04 16:00', price:230}
+    ];
+
+    function swap(){
+      const a = document.getElementById('from');
+      const b = document.getElementById('to');
+      [a.value, b.value] = [b.value, a.value];
+    }
+
+    function formatCurrency(n){ return '$' + Number(n).toFixed(0); }
+
+    function searchFlights(){
+      const from = document.getElementById('from').value.trim();
+      const to = document.getElementById('to').value.trim();
+      const date = document.getElementById('date').value;
+      const pax = Number(document.getElementById('pax').value);
+      const resultBox = document.getElementById('searchResult');
+      const body = document.getElementById('flightsBody');
+      resultBox.innerHTML = '';
+      body.innerHTML = '';
+
+      if(!from || !to || !date){ resultBox.innerHTML = '<div style="color:#c0392b">Пожалуйста, заполните все поля для поиска.</div>'; return }
+
+      // фильтруем по источнику и назначению (демо)
+      const found = sampleFlights.filter(f => (f.from.toLowerCase().includes(from.toLowerCase()) && f.to.toLowerCase().includes(to.toLowerCase())) || (f.from.toLowerCase().includes(from.toLowerCase()) && to==''));
+
+      if(found.length===0){
+        resultBox.innerHTML = '<div class="muted">По вашему запросу рейсов не найдено. Попробуйте изменить параметры.</div>';
+        return;
+      }
+
+      // показать результаты сверху
+      found.forEach(f => {
+        const flightDiv = document.createElement('div');
+        flightDiv.className='flight card';
+        flightDiv.innerHTML = `<div style="flex:1"><div style="font-weight:700">${f.code}</div><div class="muted">${f.from} → ${f.to}</div></div><div style="min-width:150px;text-align:right"><div class="price">${formatCurrency(f.price * pax)}</div><div class="muted" style="font-size:13px">для ${pax} пассажиров</div><div style="margin-top:8px"><button onclick="book('${f.code}','${f.from}','${f.to}','${date}',${f.price},${pax})" style="padding:8px;border-radius:8px;border:0;background:var(--blue);color:#fff;cursor:pointer">Забронировать</button></div></div>`;
+        resultBox.appendChild(flightDiv);
+
+        const tr = document.createElement('tr');
+        tr.innerHTML = `<td>${f.code}</td><td>${f.from} — ${f.to}</td><td>${f.dep}</td><td>${f.arr}</td><td>${formatCurrency(f.price)}</td>`;
+        body.appendChild(tr);
+      });
+    }
+
+    function book(code, from, to, date, price, pax){
+      const total = price * pax;
+      const booking = {id: 'BK' + Date.now(), code, from, to, date, pax, total};
+      // сохраняем в localStorage как демо
+      const store = JSON.parse(localStorage.getItem('sw_bookings') || '[]');
+      store.push(booking);
+      localStorage.setItem('sw_bookings', JSON.stringify(store));
+      alert('Бронирование создано (демо): ' + booking.id + '
+Сумма: ' + formatCurrency(total));
+    }
+
+    function quickBook(a,b){
+      document.getElementById('from').value = a;
+      document.getElementById('to').value = b;
+      document.getElementById('date').value = new Date().toISOString().slice(0,10);
+      searchFlights();
+    }
+
+    function sendContact(){
+      const name = document.getElementById('c_name').value.trim();
+      const email = document.getElementById('c_email').value.trim();
+      const msg = document.getElementById('c_message').value.trim();
+      const out = document.getElementById('contactResult');
+      if(!name||!email||!msg){ out.innerHTML = '<div style="color:#c0392b">Заполните все поля.</div>'; return; }
+      // имитация отправки
+      out.innerHTML = '<div style="color:green">Спасибо, ваше сообщение отправлено. Мы ответим на ' + email + '</div>';
+      // очищаем
+      document.getElementById('c_name').value=''; document.getElementById('c_email').value=''; document.getElementById('c_message').value='';
+    }
+
+    function subscribe(){
+      const email = document.getElementById('newsletter').value.trim();
+      if(!email){ alert('Введите email'); return }
+      alert('Подписка оформлена: ' + email + ' (демо)');
+      document.getElementById('newsletter').value='';
+    }
+
+    // Инициализация: добавить примерный текущ день в поле даты
+    (function(){
+      const d = new Date();
+      document.getElementById('date').value = d.toISOString().slice(0,10);
+    })();
+
+  </script>
+</body>
+</html>
